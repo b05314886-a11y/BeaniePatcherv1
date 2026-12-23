@@ -11,7 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Check Kotlin files
+        run: |
+          echo "Checking source files..."
+          find app/src/main -type f
+          echo "Checking MainActivity..."
+          git ls-files | grep MainActivity
         uses: actions/checkout@v5
 
       - name: Set up Java
