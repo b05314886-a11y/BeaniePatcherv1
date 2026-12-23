@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d10">
+<title>Beanie Patcher — Quest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#070c0f;color:#e8f4f6;font:14px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+main{width:min(100%,620px);background:#0d1519;border:1px solid #18d7e9;border-radius:18px;box-shadow:0 0 28px #00cfe522;padding:20px}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #214047;padding-bottom:15px}.logo{width:44px;height:44px;border-radius:12px;background:#b6f47a;color:#17210e;display:grid;place-items:center;font-size:24px;font-weight:900}h1{font-size:20px;letter-spacing:2px;margin:0}.sub{font-size:10px;color:#8ca7ad;letter-spacing:1px;margin-top:3px}.tag{margin-left:auto;border:1px solid #2a5961;border-radius:20px;padding:5px 8px;font-size:10px;color:#a6f3f7}
+h2{font-size:15px;margin:19px 0 8px}.desc{font-size:12px;color:#9aadb2;line-height:1.55}.status{margin:14px 0;padding:12px;border-radius:9px;background:#101e22;border:1px solid #25434a}.status b{display:block;font-size:12px}.status p{font-size:11px;color:#9aadb2;margin:4px 0 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.action{background:#10262b;border:1px solid #27606a;color:#e4fcff;border-radius:9px;padding:12px;text-align:left;font-weight:700;cursor:pointer}.action small{display:block;color:#8fa9ae;font-weight:400;font-size:10px;margin-top:4px}.action:active{transform:scale(.98)}.wide{grid-column:1/-1}.notice{margin-top:15px;border-left:3px solid #a6f36b;background:#121c18;padding:11px;border-radius:5px;color:#b9c9c0;font-size:11px;line-height:1.5}.log{margin-top:12px;background:#070d10;border:1px solid #1c3035;border-radius:8px;padding:10px;min-height:54px;color:#91a7ac;font:11px ui-monospace,monospace;white-space:pre-wrap}footer{font-size:10px;color:#6f858b;text-align:center;margin-top:15px}@media(max-width:420px){body{padding:8px}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div class="logo">B</div><div><h1>BEANIE PATCHER</h1><div class="sub">QUEST 3S • STANDALONE INTERFACE</div></div><div class="tag">PATCHER UI</div></header>
+<h2>Quest setup</h2>
+<p class="desc">A Quest-browser interface for checking a supported installation package and tracking setup steps. This page cannot access or modify Gorilla Tag's private app files.</p>
+<div class="status"><b id="state">Ready — no package checked</b><p id="detail">Choose a preview action below. No game files have been changed.</p></div>
+<div class="actions">
+<button class="action" data-action="check">① Check compatibility<small>Preview a supported-package check</small></button>
+<button class="action" data-action="backup">② Backup plan<small>Show what a safe backup step means</small></button>
+<button class="action" data-action="install">③ Install status<small>Check whether authorized integration is available</small></button>
+<button class="action" data-action="restore">④ Restore guide<small>Show safe rollback guidance</small></button>
+<button class="action wide" data-action="reset">Reset patcher status<small>Clear this page's demo status</small></button>
+</div>
+<div class="log" id="log">[Beanie] Patcher interface loaded.\n[Beanie] Waiting for your selection…</div>
+<div class="notice"><b>Important:</b> This is a standalone demo, not a working Gorilla Tag installer. A real Quest patcher would need an official or otherwise authorized mod package and a supported installation method. This page does not sideload, inject, bypass protections, or change game files.</div>
+<footer>BEANIE PROJECT • LOCAL DEMO ONLY</footer>
+</main>
+<script>
+const state=document.getElementById('state'),detail=document.getElementById('detail'),log=document.getElementById('log');
+const messages={
+check:["Compatibility check preview","No authorized Gorilla Tag integration package is connected.","[Check] No package supplied.\n[Check] Cannot verify game compatibility from this browser page."],
+backup:["Backup plan opened","Before any supported change, preserve the original app data using the platform's supported backup options.","[Backup] Guide opened.\n[Backup] No files were accessed or copied."],
+install:["Install unavailable","No supported installer or authorized package is connected, so nothing can be installed.","[Install] No authorized integration found.\n[Install] No game changes made."],
+restore:["Restore guide opened","If you ever use an authorized mod, follow its official uninstall and restore instructions. Keep a clean original copy.","[Restore] Guidance displayed.\n[Restore] No files were changed."],
+reset:["Ready — no package checked","Demo status cleared. No game files have been changed.","[Beanie] Demo status reset."]
+};
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const m=messages[b.dataset.action];state.textContent=m[0];detail.textContent=m[1];log.textContent=m[2]}));
+</script></body></html>
