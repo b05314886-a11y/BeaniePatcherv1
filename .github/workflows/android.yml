@@ -13,7 +13,14 @@ jobs:
     steps:
       - name: Checkout
         uses:  actions/checkout@v5
+         - name: Check Kotlin files
+        run: |
+          echo "Checking source files..."
+          find app/src/main -type f
+          echo "Checking MainActivity..."
+          git ls-files | grep MainActivity
       - name: Set up Java
+        
         uses: actions/setup-java@v5
         with:
           distribution: temurin
